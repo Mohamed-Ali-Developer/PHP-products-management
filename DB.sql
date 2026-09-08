@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS  Products_List;
+USE Products_List;
+
+CREATE TABLE IF NOT EXISTS products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description TEXT NULL,
+    price DECIMAL(10, 2) NOT NULL
+);
