@@ -171,7 +171,7 @@ Products-List/
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Mohamed-Ali-Developer/PHP-products-management.git
 cd Products-List
 ```
 
