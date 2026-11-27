@@ -1,97 +1,84 @@
-# Products List
+# Products List – PHP CRUD Application
 
-A simple **Product Management System** built with **PHP, MySQL, HTML5, CSS3, and Vanilla JavaScript**.
+A simple product management application built with **Native PHP, MySQL, HTML5, CSS3, and Vanilla JavaScript**.
 
-The application provides a complete CRUD workflow for managing products through a separated frontend and backend architecture.
-
----
-
-## Project Overview
-
-The system allows users to:
-
-* View all products.
-* Add new products.
-* Edit existing products.
-* Delete products.
-* Retrieve individual product details.
-* Store and manage product data using MySQL.
-
----
+The application implements a complete CRUD workflow through a separated frontend and backend structure. The frontend communicates with PHP backend endpoints using the Fetch API, while MySQL is used to store and manage product data.
 
 ## Features
 
 ### Product Management
-
-* **Create** — Add new products.
-* **Read** — Retrieve products from the database.
-* **Update** — Edit existing products.
-* **Delete** — Remove products.
+- **Create:** Add new products.
+- **Read:** Retrieve and display all products.
+- **Update:** Edit existing product information.
+- **Delete:** Remove products with a confirmation step.
+- **Product Details:** Retrieve an individual product by its ID.
 
 Each product contains:
-
-* ID
-* Name
-* Description
-* Price
+- ID
+- Name
+- Description
+- Price
 
 ### Frontend
-
-* Responsive products dashboard.
-* Add/Edit product form.
-* Dynamic product rendering.
-* Delete confirmation.
-* Loading and error handling.
+- Products dashboard with dynamic data rendering.
+- Separate form for adding and editing products.
+- Asynchronous requests using the Fetch API.
+- Loading and error handling.
+- Delete confirmation.
+- Responsive interface.
 
 ### Backend
+- PHP-based backend endpoints.
+- MySQL database integration using MySQLi.
+- CRUD operations.
+- JSON responses for product retrieval.
+- Environment-based database configuration.
 
-* PHP-based backend.
-* MySQL database integration.
-* Dedicated CRUD endpoints.
-* JSON responses.
-* Environment-based database configuration.
+## Application Architecture
 
----
-
-## Architecture
-
-The project follows a simple **Frontend / Backend architecture**:
+The application follows a simple Frontend / Backend separation:
 
 ```text
-Frontend
-HTML + CSS + JavaScript
-        │
-        │ Fetch API
-        ▼
-Backend
-PHP
-        │
-        │ MySQLi
-        ▼
-MySQL Database
+┌──────────────────────────────┐
+│          Frontend            │
+│                              │
+│   HTML + CSS + JavaScript    │
+└──────────────┬───────────────┘
+               │
+               │ Fetch API
+               ▼
+┌──────────────────────────────┐
+│           Backend            │
+│                              │
+│          Native PHP          │
+│                              │
+│  Product CRUD Endpoints      │
+└──────────────┬───────────────┘
+               │
+               │ MySQLi
+               ▼
+┌──────────────────────────────┐
+│          MySQL               │
+│                              │
+│       Products Table         │
+└──────────────────────────────┘
 ```
 
-### API Endpoints
+## Backend Endpoints
 
-| Endpoint             | Method | Description            |
-| -------------------- | ------ | ---------------------- |
-| `get.php`            | GET    | Get all products       |
-| `get.php?id={id}`    | GET    | Get a specific product |
-| `add.php`            | POST   | Add a product          |
-| `update.php`         | POST   | Update a product       |
-| `delete.php?id={id}` | GET    | Delete a product       |
+| Endpoint | Method | Description |
+|---|---|---|
+| `get.php` | GET | Retrieve all products |
+| `get.php?id={id}` | GET | Retrieve a specific product |
+| `add.php` | POST | Create a product |
+| `update.php` | POST | Update an existing product |
+| `delete.php?id={id}` | GET | Delete a product |
 
----
+**Note:** The current implementation uses GET for deletion. A DELETE or POST request would be more appropriate for this operation.
 
-## Database
+## Database Design
 
-The application uses **MySQL**.
-
-### Database
-
-```text
-Products_List
-```
+The application uses MySQL with a database named `Products_List`.
 
 ### Products Table
 
@@ -104,7 +91,9 @@ CREATE TABLE products (
 );
 ```
 
-Database credentials are loaded from `.env`:
+### Environment Configuration
+
+Database credentials are loaded from a `.env` file:
 
 ```env
 DB_HOST=localhost
@@ -113,14 +102,12 @@ DB_PASS=your_password
 DB_NAME=Products_List
 ```
 
-> Never commit your real `.env` file to GitHub.
-
----
+Keep your actual `.env` file out of version control.
 
 ## Project Structure
 
 ```text
-Products-List/
+PHP-products-management/
 │
 ├── back/
 │   ├── add.php
@@ -143,41 +130,52 @@ Products-List/
 └── README.md
 ```
 
-### Main Files
+### Main Components
 
-* `index.html` — Products dashboard.
-* `form.html` — Add/Edit product form.
-* `main.js` — Product listing and actions.
-* `form.js` — Form handling.
-* `connection.php` — MySQL connection.
-* `add.php` — Create product.
-* `get.php` — Retrieve products.
-* `update.php` — Update product.
-* `delete.php` — Delete product.
-* `DB.sql` — Database setup.
-* `.env` — Local database configuration.
+| File | Responsibility |
+|---|---|
+| `back/connection.php` | Loads database configuration and establishes the MySQL connection. |
+| `back/add.php` | Handles product creation. |
+| `back/get.php` | Retrieves all products or a specific product. |
+| `back/update.php` | Handles product updates. |
+| `back/delete.php` | Handles product deletion. |
+| `front/index.html` | Main products dashboard. |
+| `front/main.js` | Fetches, renders, and handles product actions. |
+| `front/form.html` | Add/Edit product form. |
+| `front/form.js` | Handles form submission and product loading. |
+| `DB.sql` | Creates the database and products table. |
 
----
+## Technologies Used
 
-## Installation
+| Category | Technologies |
+|---|---|
+| Backend | Native PHP |
+| Database | MySQL |
+| Database Connectivity | MySQLi |
+| Frontend | HTML5, CSS3 |
+| JavaScript | Vanilla JavaScript (ES6+) |
+| Client-Server Communication | Fetch API |
+| Version Control | Git & GitHub |
 
-### Requirements
+## Installation & Setup
 
-* PHP 7.4+
-* MySQL
-* Git
-* Modern web browser
+### Prerequisites
+
+- PHP 7.4 or higher
+- MySQL
+- Git
+- Modern web browser
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Mohamed-Ali-Developer/PHP-products-management.git
-cd Products-List
+cd PHP-products-management
 ```
 
-### 2. Configure Environment
+### 2. Configure Environment Variables
 
-Create `.env` in the project root:
+Create a `.env` file in the project root:
 
 ```env
 DB_HOST=localhost
@@ -186,49 +184,54 @@ DB_PASS=your_password
 DB_NAME=Products_List
 ```
 
+Update the values according to your local MySQL configuration.
+
 ### 3. Create the Database
 
-Run the provided `DB.sql` file in MySQL.
+Import the provided `DB.sql` file into your MySQL server.
 
-### 4. Start the Server
+This script creates the `Products_List` database and the `products` table.
 
-From the project root:
+### 4. Start the Development Server
+
+Run the following command from the project root:
 
 ```bash
 php -S localhost:8000
 ```
 
-Open:
+### 5. Open the Application
+
+Navigate to:
 
 ```text
 http://localhost:8000/front/index.html
 ```
 
----
-
-## Technologies Used
-
-* **PHP** — Backend
-* **MySQL** — Database
-* **MySQLi** — Database connectivity
-* **HTML5** — Structure
-* **CSS3** — Styling
-* **JavaScript (ES6+)** — Frontend logic
-* **Fetch API** — Client-server communication
-* **Git & GitHub** — Version control
-
----
-
 ## Concepts Demonstrated
 
-* CRUD Operations
-* PHP Backend Development
-* MySQL Database Integration
-* REST-like API Endpoints
-* Fetch API
-* JSON Handling
-* Form Handling
-* Dynamic DOM Manipulation
-* Environment Variables
-* Frontend / Backend Separation
-* Basic SQL Security Practices
+- CRUD Operations
+- Native PHP Backend Development
+- Frontend / Backend Separation
+- MySQL Database Integration
+- MySQLi
+- Fetch API and Asynchronous JavaScript
+- JSON Data Handling
+- Dynamic DOM Manipulation
+- Form Handling
+- HTTP Methods
+- Environment-Based Configuration
+
+## Future Improvements
+
+- Use prepared statements for all database queries.
+- Implement consistent JSON responses across all backend endpoints.
+- Use appropriate HTTP methods for each CRUD operation.
+- Add server-side validation for product data.
+- Improve error handling and database connection management.
+- Add pagination and search functionality.
+- Add automated tests.
+
+## License
+
+This project is developed for learning and demonstration purposes.
